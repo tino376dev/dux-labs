@@ -36,9 +36,11 @@ Fedora packages the Qt 6 KImageFormats plugins as `kf6-kimageformats`.
 
 ### Homebrew
 
-Add Homebrew formulae to the single `custom/brew/default.Brewfile`; the
+Add Homebrew formulae or Linux-compatible casks to `custom/brew/default.Brewfile`; the
 `install-default-apps` recipe installs the complete list.
 [custom/brew/README.md](../../../custom/brew/README.md) has the format.
+If Homebrew reports that a formula moved to a cask, verify the cask provides
+Linux artifacts before switching the declaration. Azure CLI is one such cask.
 For Fedora's Bash, use `bash-completion@2`; Homebrew's unversioned
 `bash-completion` targets Bash 3.2 and the newer formula requires shell setup.
 On Linux, Homebrew also requires a system C compiler and development tools; a

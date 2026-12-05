@@ -1,8 +1,8 @@
 # Homebrew applications
-# All optional Homebrew formulae; install via: ujust install-default-apps
+# Optional Homebrew packages; install via: ujust install-default-apps
 
 # Cloud and developer services
-brew "azure-cli"
+cask "azure-cli"
 brew "databricks"
 brew "gh"
 
