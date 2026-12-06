@@ -6,15 +6,20 @@ installed at build time.
 
 ## Brewfile
 
-`default.Brewfile` contains all optional Homebrew formulae, including
+`default.Brewfile` contains the optional Homebrew packages, including
 development tools. Install them with `ujust install-default-apps`.
+Homebrew distributes Azure CLI as a cask that provides `az` on Linux.
+
+The `bash-completion@2` formula requires shell setup after installation; run
+`brew info bash-completion@2` for the activation instructions. For Flyline
+shell integration, see the [Flyline documentation](https://github.com/HalFrgrd/flyline).
 
 The image also ships `/usr/share/ublue-os/homebrew/fonts.Brewfile`, a curated
 font set from Common's shared layer, so this directory does not need its own.
 
 ## Adding one
 
-Add formulae to `default.Brewfile`. The `install-default-apps` recipe in
+Add formulae or Linux-compatible casks to `default.Brewfile`. The `install-default-apps` recipe in
 `custom/ujust/custom-apps.just` installs the complete list.
 
 ## Format
