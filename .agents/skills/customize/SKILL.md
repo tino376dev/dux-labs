@@ -41,6 +41,9 @@ Add Homebrew formulae or Linux-compatible casks to `custom/brew/default.Brewfile
 [custom/brew/README.md](../../../custom/brew/README.md) has the format.
 If Homebrew reports that a formula moved to a cask, verify the cask provides
 Linux artifacts before switching the declaration. Azure CLI is one such cask.
+Formulae outside homebrew-core need a literal `tap` line and a fully qualified
+name, e.g. `tap "databricks/tap"` with `brew "databricks/tap/databricks"`;
+the bare name fails validation with "No available formula".
 For Fedora's Bash, use `bash-completion@2`; Homebrew's unversioned
 `bash-completion` targets Bash 3.2 and the newer formula requires shell setup.
 On Linux, Homebrew also requires a system C compiler and development tools; a

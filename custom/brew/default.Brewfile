@@ -1,9 +1,11 @@
 # Homebrew applications
 # Optional Homebrew packages; install via: ujust install-default-apps
 
+tap "databricks/tap"
+
 # Cloud and developer services
 cask "azure-cli"
-brew "databricks"
+brew "databricks/tap/databricks"
 brew "gh"
 
 # Shells and command-line utilities
