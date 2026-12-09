@@ -51,7 +51,7 @@ COPY --from=brew /system_files /oci/brew
 
 # Base Image - UBlue's minimal base, held to Fedora 45. Renovate advances the
 # digest within this major; NVIDIA support uses matching signed akmods below.
-FROM ghcr.io/ublue-os/base-main:45@sha256:316e2ec27a7b161e7c4cabdcd1eef6a9ec2e38439b437fcfcac902e4f868b2bd
+FROM ghcr.io/ublue-os/base-main:45@sha256:1b236e88b35bd0712b6d10283023d92e285090b93e02aa6047a26b3c726ac2ea
 
 # Image identity - these define how bootc, fastfetch, and the ublue ecosystem
 # recognize your image. Change these to match your project name.
