@@ -44,6 +44,13 @@ Linux artifacts before switching the declaration. Azure CLI is one such cask.
 Formulae outside homebrew-core need a literal `tap` line and a fully qualified
 name, e.g. `tap "databricks/tap"` with `brew "databricks/tap/databricks"`;
 the bare name fails validation with "No available formula".
+Homebrew also requires explicit trust for third-party formulae. Prefer
+formula-scoped trust on the tap, e.g.
+`tap "databricks/tap", trusted: { formula: "databricks" }`, over trusting the
+entire tap. The validator accepts this literal hash and syncs it before
+`brew info`; `trusted: true` on a `brew` line alone is not synced by the
+taps-only validation pass. Existing images can use
+`brew trust --formula databricks/tap/databricks` before retrying the bundle.
 For Fedora's Bash, use `bash-completion@2`; Homebrew's unversioned
 `bash-completion` targets Bash 3.2 and the newer formula requires shell setup.
 On Linux, Homebrew also requires a system C compiler and development tools; a

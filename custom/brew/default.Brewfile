@@ -1,7 +1,7 @@
 # Homebrew applications
 # Optional Homebrew packages; install via: ujust install-default-apps
 
-tap "databricks/tap"
+tap "databricks/tap", trusted: { formula: "databricks" }
 
 # Cloud and developer services
 cask "azure-cli"

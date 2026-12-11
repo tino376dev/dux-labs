@@ -38,6 +38,19 @@ cask "font-jetbrains-mono"    # a cask: a macOS-style package
 - `cask` installs macOS-style packages. On Linux only some are available —
   mostly fonts and those that ship a Linux binary.
 
+Third-party formulae require explicit trust. The Databricks declaration trusts
+only `databricks/tap/databricks`, not the entire tap:
+
+```ruby
+tap "databricks/tap", trusted: { formula: "databricks" }
+brew "databricks/tap/databricks"
+```
+
+For an existing image whose Brewfile lacks this declaration, run
+`brew trust --formula databricks/tap/databricks`, then retry
+`ujust install-default-apps`. Trust permits Homebrew to load the formula's Ruby
+code; grant it only to formulae you have reviewed.
+
 A repository Brewfile is never evaluated — that would be code execution from a
 pull request. `just validate-brewfiles` checks one literally instead, and the
 pre-commit hook calls the same script.
