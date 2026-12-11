@@ -1,18 +1,23 @@
 # Homebrew applications
-# All optional Homebrew formulae; install via: ujust install-default-apps
+# Optional Homebrew packages; install via: ujust install-default-apps
+
+tap "databricks/tap"
 
 # Cloud and developer services
-brew "azure-cli"
-brew "databricks"
+cask "azure-cli"
+brew "databricks/tap/databricks"
 brew "gh"
 
 # Shells and command-line utilities
+brew "atuin"
+brew "bash-completion@2"
 brew "bat"
 brew "carapace"
 brew "dust"
 brew "eza"
 brew "fd"
 brew "fish"
+brew "flyline"
 brew "git-delta"
 brew "glow"
 brew "nushell"
