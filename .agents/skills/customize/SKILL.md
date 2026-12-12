@@ -36,9 +36,23 @@ Fedora packages the Qt 6 KImageFormats plugins as `kf6-kimageformats`.
 
 ### Homebrew
 
-Add Homebrew formulae to the single `custom/brew/default.Brewfile`; the
+Add Homebrew formulae or Linux-compatible casks to `custom/brew/default.Brewfile`; the
 `install-default-apps` recipe installs the complete list.
 [custom/brew/README.md](../../../custom/brew/README.md) has the format.
+If Homebrew reports that a formula moved to a cask, verify the cask provides
+Linux artifacts before switching the declaration. Azure CLI is one such cask.
+Formulae outside homebrew-core need a literal `tap` line and a fully qualified
+name, e.g. `tap "databricks/tap"` with `brew "databricks/tap/databricks"`;
+the bare name fails validation with "No available formula".
+Homebrew also requires explicit trust for third-party formulae. Prefer
+formula-scoped trust on the tap, e.g.
+`tap "databricks/tap", trusted: { formula: "databricks" }`, over trusting the
+entire tap. The validator accepts this literal hash and syncs it before
+`brew info`; `trusted: true` on a `brew` line alone is not synced by the
+taps-only validation pass. Existing images can use
+`brew trust --formula databricks/tap/databricks` before retrying the bundle.
+For Fedora's Bash, use `bash-completion@2`; Homebrew's unversioned
+`bash-completion` targets Bash 3.2 and the newer formula requires shell setup.
 On Linux, Homebrew also requires a system C compiler and development tools; a
 Homebrew-installed `gcc` does not replace that host prerequisite. Put those
 requirements in the image package phase when the image is expected to support

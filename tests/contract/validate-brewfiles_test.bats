@@ -93,6 +93,30 @@ teardown() {
     [ "${status}" -eq 0 ]
 }
 
+@test "validator syncs formula-scoped trust before checking metadata" {
+    printf 'tap "databricks/tap", trusted: { formula: "databricks" }\nbrew "databricks/tap/databricks"\n' > "${FIXTURES}/test.Brewfile"
+    run bash "${SCRIPT}" "${FIXTURES}"
+    [ "${status}" -eq 0 ]
+    grep -qFx 'tap "databricks/tap", trusted: { formula: "databricks" }' "${TAPS}"
+    [[ "$(head -1 "${CALLS}")" == bundle\|* ]]
+    grep -qFx 'info|--formula|databricks/tap/databricks' "${CALLS}"
+}
+
+@test "computed formula trust fails closed without reaching brew bundle" {
+    local declaration
+    for declaration in \
+        'tap "one/tap", trusted: { formula: "#{"demo"}" }' \
+        'tap "one/tap", trusted: { formula: system("id") }' \
+        'tap "one/tap", trusted: { formula: "demo" }; system("id")'; do
+        printf '%s\nbrew "one/tap/demo"\n' "${declaration}" > "${FIXTURES}/test.Brewfile"
+        run bash "${SCRIPT}" "${FIXTURES}"
+        [ "${status}" -eq 1 ]
+        [[ "${output}" == *"expected a quoted literal tap declaration"* ]]
+        [ ! -s "${CALLS}" ]
+        [ ! -e "${TAPS}" ]
+    done
+}
+
 @test "tap failure is fatal and preserves both output streams" {
     printf 'tap "broken/tap"\ncask "demo"\n' > "${FIXTURES}/test.Brewfile"
     MOCK_TAP_STATUS=17 run bash "${SCRIPT}" "${FIXTURES}"
