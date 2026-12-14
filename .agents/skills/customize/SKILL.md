@@ -61,6 +61,10 @@ Homebrew source builds.
 Desktop appearance integration also belongs in the image package phase:
 `adw-gtk3-theme` and `qt6ct` are RPMs, not Flatpak application declarations.
 
+SSH agent desktop prompts also need an image RPM: `openssh-askpass` provides
+`/usr/libexec/openssh/ssh-askpass`. Without it, agent-backed security keys can
+still request a touch, but cannot display the user-presence notification.
+
 ### Flatpak
 
 Preinstall declarations in `custom/flatpaks/`. The app must exist on Flathub;
