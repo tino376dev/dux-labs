@@ -69,7 +69,8 @@ teardown() {
 	mapfile -t calls <"${SYSTEMCTL_LOG}"
 	[ "${calls[0]}" = "enable greetd.service" ]
 	[ "${calls[1]}" = "enable power-profiles-daemon.service" ]
-	[ "${#calls[@]}" -eq 2 ]
+	[ "${calls[2]}" = "--global enable gnome-keyring-daemon.socket" ]
+	[ "${#calls[@]}" -eq 3 ]
 	[ "$(readlink "${NIRI_USER_UNIT_DIR}/niri.service.wants/dms.service")" = "../dms.service" ]
 	[ "$(readlink "${NIRI_USER_UNIT_DIR}/niri.service.wants/dsearch.service")" = "../dsearch.service" ]
 }
