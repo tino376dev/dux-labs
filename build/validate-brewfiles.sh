@@ -42,9 +42,11 @@ main() (
     # which Brewfile find happens to visit first. Only literal tap declarations
     # are collected — the taps file is evaluated as Ruby by `brew bundle`, so
     # trailing code or string interpolation (#{...}) fails closed here.
-    # The only accepted option is the documented trust flag.
-    tap_entry='^[[:space:]]*tap[[:space:]]+"[^{}"]+"([[:space:]]*,[[:space:]]*trusted:[[:space:]]*(true|false))?[[:space:]]*(#.*)?$'
-    tap_single="^[[:space:]]*tap[[:space:]]+'[^']+'([[:space:]]*,[[:space:]]*trusted:[[:space:]]*(true|false))?[[:space:]]*(#.*)?$"
+    # Accept a trust flag or a literal, formula-scoped trust declaration.
+    trust_formula="(\"[^{}\"]+\"|'[^']+')"
+    tap_trust="([[:space:]]*,[[:space:]]*trusted:[[:space:]]*(true|false|\{[[:space:]]*formula:[[:space:]]*${trust_formula}[[:space:]]*\}))?"
+    tap_entry="^[[:space:]]*tap[[:space:]]+\"[^{}\"]+\"${tap_trust}[[:space:]]*(#.*)?$"
+    tap_single="^[[:space:]]*tap[[:space:]]+'[^']+'${tap_trust}[[:space:]]*(#.*)?$"
     tap_declaration='^[[:space:]]*tap([^[:alnum:]_]|$)'
     : > "${workdir}/taps.Brewfile"
     for brewfile in "${brewfiles[@]}"; do
