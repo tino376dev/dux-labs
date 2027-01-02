@@ -61,6 +61,7 @@ dnf5 install -y \
 
 systemctl enable greetd.service
 systemctl enable power-profiles-daemon.service
+systemctl --global enable gnome-keyring-daemon.socket
 
 # Bind the shell and its search service to Niri only. This avoids starting DMS
 # outside the compositor session if another desktop is added later.
